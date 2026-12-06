@@ -261,3 +261,44 @@ ul.pop-list .pr { font-size:14px; font-weight:700; }
 .cl .cl-yes { background:#e3f2ee; color:#00695c; }
 .cl .cl-no { background:#f1f1f1; color:#b3261e; }
 .cl .cl-unknown { background:#f1f1f1; color:#555; }
+
+/* ---- [2026-12-06 사용자 지시 「awesome-design-md 10위 설치해서 웹페이지 개선」] Airbnb DESIGN.md(tools/web/design/DESIGN_airbnb.md, MIT)
+   규칙만 적용: 흰 바탕 + 잉크 #222 + 연회색 구분선, 강조색은 하나(JTPass 청록 그대로 — 다른 브랜드 색은 쓰지 않음),
+   부드러운 모서리(버튼 8 · 카드 14 · 칩·검색창 알약), 그림자는 한 단계(올렸을 때만), 제목은 무겁지 않게(700), 버튼 높이 48px.
+   본문 17px·글꼴(한·중·일 시스템 글꼴)은 그대로(가독성). ---- */
+:root { --ink:#222222; --muted:#5f6368; --line:#dddddd; --line-soft:#ebebeb; --bg:#ffffff; --surface:#f7f7f7;
+  --lift:rgba(0,0,0,.02) 0 0 0 1px, rgba(0,0,0,.04) 0 2px 6px 0, rgba(0,0,0,.1) 0 4px 8px 0; }
+body { background:var(--bg); }
+.bar { background:#fff; color:var(--ink); border-bottom:1px solid var(--line); }
+.logo, .lang a, .lang strong { color:var(--ink); }
+.topnav a { color:var(--muted); border-bottom:2px solid transparent; font-weight:600; padding-bottom:2px; }
+.topnav a.on { color:var(--ink); border-bottom-color:var(--ink); }
+.topnav a:hover { color:var(--ink); }
+h1 { font-size:28px; font-weight:700; letter-spacing:0; }
+h2 { font-size:21px; font-weight:700; letter-spacing:0; }
+h3 { font-weight:600; }
+main section { border:1px solid var(--line); border-radius:14px; box-shadow:none; }
+.hero, .cta-box { background:var(--surface); border-color:var(--line-soft); }
+.cta { min-height:48px; padding:12px 24px; border-radius:8px; font-weight:600; line-height:24px; }
+.cta:active { background:#004d40; }
+.cta.soon { border-width:1px; }
+.res-b { border-radius:8px; min-height:48px; }
+.res-b.o { border-width:1px; }
+.res, section.popular, section.featured, .stat.primary { border-width:1px; }
+.res { box-shadow:var(--lift); }
+.stat-v, .res-save, .res-row.h span:last-child { font-weight:700; }
+ul.cards a, ul.pop-list li, section.buy h3 + ul li { border-radius:14px; background:#fff; transition:box-shadow .15s; }
+ul.cards a:hover, ul.pop-list li:hover, section.buy h3 + ul li:hover { box-shadow:var(--lift); }
+ul.cards strong { color:var(--ink); }
+.chips a { border-color:var(--line); color:var(--ink); font-weight:600; }
+.chips a:hover { border-color:var(--ink); }
+.filters label { border-radius:999px; }
+#f-all:checked ~ .filters label[for=f-all], #f-d1:checked ~ .filters label[for=f-d1], #f-d3:checked ~ .filters label[for=f-d3],
+#f-d4:checked ~ .filters label[for=f-d4], #f-set:checked ~ .filters label[for=f-set] { background:var(--ink); color:#fff; border-color:var(--ink); }
+.hsearch input, .psearch input { border:1px solid var(--line); border-radius:999px; padding:9px 16px; box-shadow:var(--lift); }
+.hsearch button, .psearch button { border-radius:999px; padding:9px 18px; font-weight:600; }
+.badge { font-weight:600; }
+.note { border-radius:8px; }
+details.more, .pv-alt, table.facts th, table.facts td, ul.plist.rows li, ul.op-list li.op { border-color:var(--line-soft); }
+footer { border-top:1px solid var(--line); margin-top:32px; padding-top:24px; }
+@media (max-width:480px) { h1 { font-size:24px; } }
