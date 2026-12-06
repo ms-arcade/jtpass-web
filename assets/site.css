@@ -262,43 +262,109 @@ ul.pop-list .pr { font-size:14px; font-weight:700; }
 .cl .cl-no { background:#f1f1f1; color:#b3261e; }
 .cl .cl-unknown { background:#f1f1f1; color:#555; }
 
-/* ---- [2026-12-06 사용자 지시 「awesome-design-md 10위 설치해서 웹페이지 개선」] Airbnb DESIGN.md(tools/web/design/DESIGN_airbnb.md, MIT)
-   규칙만 적용: 흰 바탕 + 잉크 #222 + 연회색 구분선, 강조색은 하나(JTPass 청록 그대로 — 다른 브랜드 색은 쓰지 않음),
-   부드러운 모서리(버튼 8 · 카드 14 · 칩·검색창 알약), 그림자는 한 단계(올렸을 때만), 제목은 무겁지 않게(700), 버튼 높이 48px.
-   본문 17px·글꼴(한·중·일 시스템 글꼴)은 그대로(가독성). ---- */
+/* ---- [2026-12-06 사용자 지시 「웹 디자인 전체 개편」] 기준: tools/web/design/DESIGN_airbnb.md(MIT)의 규칙 — 흰 바탕, 잉크 #222,
+   연회색 구분선, 강조색 하나(JTPass 청록 그대로), 부드러운 모서리(버튼 8 · 카드 14 · 칩·검색창 알약), 그림자 한 단계.
+   기억에 남는 요소는 하나: 운임 요약(.stats, .res)을 JTPass 표 모양(가운데 절취선·양쪽 홈)으로. 나머지는 조용하게.
+   넓은 화면(>=1024px): 본문 + 오른쪽 앱 안내(고정). 본문 17px·한중일 시스템 글꼴은 그대로(가독성). ---- */
 :root { --ink:#222222; --muted:#5f6368; --line:#dddddd; --line-soft:#ebebeb; --bg:#ffffff; --surface:#f7f7f7;
-  --lift:rgba(0,0,0,.02) 0 0 0 1px, rgba(0,0,0,.04) 0 2px 6px 0, rgba(0,0,0,.1) 0 4px 8px 0; }
+  --brand-deep:#004d40; --lift:rgba(0,0,0,.02) 0 0 0 1px, rgba(0,0,0,.04) 0 2px 6px 0, rgba(0,0,0,.1) 0 4px 8px 0; }
 body { background:var(--bg); }
+.wrap, .topnav { max-width:1120px; }
+/* header: white bar, nav = muted text with an ink underline on the current section */
 .bar { background:#fff; color:var(--ink); border-bottom:1px solid var(--line); }
 .logo, .lang a, .lang strong { color:var(--ink); }
-.topnav a { color:var(--muted); border-bottom:2px solid transparent; font-weight:600; padding-bottom:2px; }
-.topnav a.on { color:var(--ink); border-bottom-color:var(--ink); }
-.topnav a:hover { color:var(--ink); }
-h1 { font-size:28px; font-weight:700; letter-spacing:0; }
+.topnav { padding-bottom:0; gap:4px 24px; }
+.topnav a { color:var(--muted); border-bottom:2px solid transparent; font-weight:600; padding:6px 0 10px; }
+.topnav a.on, .topnav a:hover { color:var(--ink); }
+.topnav a.on { border-bottom-color:var(--ink); }
+.hs-row { padding-top:2px; }
+/* type: lighter headings, the page carries weight through layout not boldness */
+h1 { font-size:28px; font-weight:700; letter-spacing:0; line-height:1.3; }
 h2 { font-size:21px; font-weight:700; letter-spacing:0; }
 h3 { font-weight:600; }
-main section { border:1px solid var(--line); border-radius:14px; box-shadow:none; }
-.hero, .cta-box { background:var(--surface); border-color:var(--line-soft); }
+/* sections: white with a hairline, no tint; secondary blocks quieter */
+main section, section.featured, section.popular { background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:none; }
+.disclaimer { background:var(--surface) !important; border-color:var(--line-soft) !important; }
+.result, .zero-box, .coupon, .be-bars .bar { background:var(--surface); border-color:var(--line); }
+.coupon { border:1px dashed var(--muted); }
+ul.perks li { border-top-color:var(--line-soft); }
+.badge { font-weight:600; background:var(--surface); color:var(--ink); border:1px solid var(--line); }
+.badge.warn { background:var(--warn-soft); border-color:#f1d7a8; }
+.badge.pop { background:#fff; color:var(--brand); border-color:var(--brand); }
+.note { border-radius:8px; }
+/* buttons: 48px, 8px radius, one filled style + one outline style */
 .cta { min-height:48px; padding:12px 24px; border-radius:8px; font-weight:600; line-height:24px; }
-.cta:active { background:#004d40; }
-.cta.soon { border-width:1px; }
+.cta:active, .res-b.f:active { background:var(--brand-deep); }
+.cta.soon, .res-b.o { border-width:1px; }
 .res-b { border-radius:8px; min-height:48px; }
-.res-b.o { border-width:1px; }
-.res, section.popular, section.featured, .stat.primary { border-width:1px; }
-.res { box-shadow:var(--lift); }
-.stat-v, .res-save, .res-row.h span:last-child { font-weight:700; }
-ul.cards a, ul.pop-list li, section.buy h3 + ul li { border-radius:14px; background:#fff; transition:box-shadow .15s; }
-ul.cards a:hover, ul.pop-list li:hover, section.buy h3 + ul li:hover { box-shadow:var(--lift); }
+.cta-box { background:#fff; }
+/* lists & cards: white, hairline, the one shadow only on hover */
+ul.cards a, ul.pop-list li, section.buy h3 + ul li { border-radius:14px; background:#fff; border-color:var(--line); transition:box-shadow .15s; }
+ul.cards a:hover, ul.pop-list li:hover, section.buy h3 + ul li:hover, ul.tiles a:hover { box-shadow:var(--lift); }
 ul.cards strong { color:var(--ink); }
-.chips a { border-color:var(--line); color:var(--ink); font-weight:600; }
+.chips a { border-color:var(--line); color:var(--ink); font-weight:600; background:#fff; }
 .chips a:hover { border-color:var(--ink); }
 .filters label { border-radius:999px; }
 #f-all:checked ~ .filters label[for=f-all], #f-d1:checked ~ .filters label[for=f-d1], #f-d3:checked ~ .filters label[for=f-d3],
 #f-d4:checked ~ .filters label[for=f-d4], #f-set:checked ~ .filters label[for=f-set] { background:var(--ink); color:#fff; border-color:var(--ink); }
-.hsearch input, .psearch input { border:1px solid var(--line); border-radius:999px; padding:9px 16px; box-shadow:var(--lift); }
-.hsearch button, .psearch button { border-radius:999px; padding:9px 18px; font-weight:600; }
-.badge { font-weight:600; }
-.note { border-radius:8px; }
 details.more, .pv-alt, table.facts th, table.facts td, ul.plist.rows li, ul.op-list li.op { border-color:var(--line-soft); }
+/* search: pill field + round-ended button */
+.hsearch input, .psearch input { border:1px solid var(--line); border-radius:999px; padding:9px 18px; box-shadow:var(--lift); }
+.hsearch button, .psearch button { border-radius:999px; padding:9px 20px; font-weight:600; }
+/* ---- the ticket: fare summary cards read as one JTPass ticket, cells split by a perforation ---- */
+.stats { gap:0; background:#fff; border:1px solid var(--line); border-radius:14px; position:relative; }
+.stats .stat, .stats.n3 .stat { border:0; border-radius:0; background:transparent; padding:14px 18px; }
+.stats .stat + .stat { border-left:2px dashed var(--line); }
+.stats .stat.primary, .stats.n3 .stat.primary { background:var(--brand); color:#fff; }
+.stats .stat.primary .stat-l, .stats .stat.primary .stat-s, .stats .stat.primary .est { color:#e0f2f1; }
+/* 겉 상자에 overflow:hidden을 쓰지 않음(글자 잘림 검사) — 모서리 칸만 둥글게 */
+.stats .stat:first-child { border-radius:13px 0 0 13px; }
+.stats .stat:last-child { border-radius:0 13px 13px 0; }
+.stats .stat:only-child { border-radius:13px; }
+.stats::before, .stats::after { content:""; position:absolute; top:50%; width:8px; height:16px; margin-top:-8px;
+  background:var(--bg); border:1px solid var(--line); }
+.stats::before { left:-1px; border-left:0; border-radius:0 8px 8px 0; }
+.stats::after { right:-1px; border-right:0; border-radius:8px 0 0 8px; }
+.stat-v, .res-save, .res-row.h span:last-child { font-weight:700; }
+.res { border:1px solid var(--line); box-shadow:var(--lift); }
+.res-box { background:var(--surface); border-top:2px dashed var(--line); border-radius:0 0 12px 12px; }
+/* ---- home: centred headline + big search, region tiles ---- */
+.pg-home main > h1 { font-size:34px; text-align:center; max-width:22em; text-wrap:balance; margin:40px auto 8px; line-height:1.3; }
+.pg-home .hero { border:0; background:transparent; padding:8px 0 24px; }
+.hero-search { max-width:640px; margin:8px auto 20px; }
+.hero-search input { font-size:17px; padding:15px 24px; }
+.hero-search button { padding:0 26px; font-size:16px; }
+ul.tiles { list-style:none; margin:8px 0 0; padding:0; display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
+ul.tiles li { margin:0; }
+ul.tiles a { display:flex; flex-direction:column; justify-content:space-between; gap:12px; min-height:96px; padding:14px 16px; border:1px solid var(--line);
+  border-radius:14px; text-decoration:none; color:var(--ink); background:#fff; border-left:6px solid var(--brand); }
+ul.tiles strong { font-size:17px; line-height:1.35; }
+ul.tiles .muted { font-size:14px; }
+.pg-home section.regions { border:0; padding:0; }
+.pg-home section.popular { border:0; padding:0; }
+.pg-home section.popular h2, .pg-home section.regions h2 { font-size:22px; }
+/* ---- wide screens: content + sticky app box on the right ---- */
+@media (min-width:1024px) {
+  ul.tiles { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:32px; align-items:start; }
+  .main-col { min-width:0; max-width:760px; }
+  .side { position:sticky; top:16px; margin-top:52px; }
+  .side .cta-box { margin:0; padding:20px; box-shadow:var(--lift); }
+  .side .cta { display:block; width:100%; font-size:15px; padding:12px 16px; }
+  .pg-home main { max-width:1040px; }
+  .pg-home main > section:not(.hero):not(.regions):not(.popular) { max-width:760px; margin-left:auto; margin-right:auto; }
+  ul.pop-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .pg-home ul.pop-list { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .main-col ul.cols { columns:1; }
+}
 footer { border-top:1px solid var(--line); margin-top:32px; padding-top:24px; }
-@media (max-width:480px) { h1 { font-size:24px; } }
+@media (max-width:480px) {
+  h1 { font-size:24px; }
+  .topnav { gap:0 14px; font-size:14px; }
+  .topnav a { padding:4px 0 8px; }
+  .pg-home main > h1 { font-size:26px; margin-top:24px; }
+  ul.tiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  ul.tiles a { min-height:84px; padding:12px; }
+  .stats .stat, .stats.n3 .stat { padding:10px 10px; }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
