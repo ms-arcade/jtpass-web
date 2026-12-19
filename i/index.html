@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://jtpass.app/og/og-ko.png">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=5140d7ae16">
+<link rel="stylesheet" href="/assets/site.css?v=5f3e8e4919">
 <style>
 .day h2 { font-size:18px; }
 ul.stops { list-style:none; padding:0; margin:0; }
@@ -68,7 +68,7 @@ ul.stops .tag { font-size:12px; color:var(--muted); white-space:nowrap; }
     return "ko";
   }
   var lang = pickLang(), C = COPY[lang];
-  function t(k, n) { return n === undefined ? C[k] : C[k].replace("{n}", String(n)); }
+  function t(k, n) { return n === undefined ? C[k] : C[k].replace("{n}", function () { return String(n); }); }
 
   // ---- base64url -> bytes
   function b64(s) {
@@ -276,7 +276,7 @@ ul.stops .tag { font-size:12px; color:var(--muted); white-space:nowrap; }
     document.title = name + " | JTPass\u2122";
     var head = el("section", "hero");
     head.appendChild(el("h1", null, name));
-    var meta = [C.cities[j.c] || "", start ? dayDate(0) + " \u2013 " + dayDate(ndays - 1) : (ndays === 1 ? t("i_day_one") : t("i_days", ndays))].filter(Boolean).join(" \u00b7 ");
+    var meta = [Object.prototype.hasOwnProperty.call(C.cities, j.c) ? C.cities[j.c] : "", start ? dayDate(0) + " \u2013 " + dayDate(ndays - 1) : (ndays === 1 ? t("i_day_one") : t("i_days", ndays))].filter(Boolean).join(" \u00b7 ");
     head.appendChild(el("p", "sub", meta));
     root.appendChild(head);
     for (var i = 0; i < ndays; i++) {

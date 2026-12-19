@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://jtpass.app/zh-hant/search/">
 <link rel="alternate" hreflang="ja" href="https://jtpass.app/ja/search/">
 <link rel="alternate" hreflang="x-default" href="https://jtpass.app/search/">
-<link rel="stylesheet" href="/assets/site.css?v=5140d7ae16">
+<link rel="stylesheet" href="/assets/site.css?v=5f3e8e4919">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -70,7 +70,7 @@ function run(q){
   var hits=[];items.forEach(function(it,i){var s=score(it,ws);if(s>=0)hits.push({it:it,s:s,i:i});});
   hits.sort(function(a,b){return b.s-a.s||a.i-b.i;});
   browse.hidden=hits.length>0;
-  if(!hits.length){cnt.textContent=D.none.replace('{q}',String(q).trim());return;}
+  if(!hits.length){cnt.textContent=D.none.replace('{q}',()=>String(q).trim());return;}
   cnt.textContent=D.count.replace('{n}',hits.length.toLocaleString());
   ORDER.forEach(function(k){
     var hs=hits.filter(function(h){return h.it.x[0]===k;});if(!hs.length)return;
